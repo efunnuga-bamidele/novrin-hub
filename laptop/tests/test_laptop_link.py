@@ -51,7 +51,7 @@ def agent_state(tmp_path):
 
 async def paired_laptop(tmp_path, link, agent_state, **kw):
     paths = paths_in(tmp_path / "laptop")
-    config = store.Config(device_name="Aevora test laptop",
+    config = store.Config(device_name="Novrin test laptop",
                           agent_command=(sys.executable, str(FAKE_AGENT), str(agent_state)))
     device_id = await pair(paths, config, json.dumps(issue(link.state_dir, link.key, "laptop", port=link.port)))
     laptop = Laptop(paths, config, agent=AgentClient(config.agent_command), approver=approver(),
@@ -74,7 +74,7 @@ async def test_pair_heartbeat_and_round_trip(tmp_path, link, agent_state):
     laptop, device_id = await paired_laptop(tmp_path, link, agent_state, heartbeat_seconds=0.2)
     entry = link.devices.get("laptop")
     assert entry["device_id"] == device_id and entry["kind"] == "laptop"
-    assert entry["pubkey"] == p.public_b64(laptop.key) and entry["label"] == "Aevora test laptop"
+    assert entry["pubkey"] == p.public_b64(laptop.key) and entry["label"] == "Novrin test laptop"
     assert (laptop.paths.key.stat().st_mode & 0o777) == 0o600
     (agent_state / "on").touch()
     running = asyncio.create_task(laptop.run())
@@ -104,7 +104,7 @@ async def test_agent_off_answers_error(tmp_path, link, agent_state):
         running.cancel()
         await asyncio.gather(running, return_exceptions=True)
     assert result["status"] == "error"
-    assert result["result"] == {"reason": "Aevora Agent is off on the laptop — switch it on there"}
+    assert result["result"] == {"reason": "Novrin Agent is off on the laptop — switch it on there"}
     assert OFF_REASON == result["result"]["reason"]
     assert laptop.approver.prompter.shown == [] and calls(agent_state) == []
 

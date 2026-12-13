@@ -263,7 +263,7 @@ class FakeScreen(
     }
 }
 
-/** An Aevora Share folder in memory; [touched] records every path that reached it. */
+/** An Novrin Share folder in memory; [touched] records every path that reached it. */
 class MemoryShare(var chosen: Boolean = true) : ShareFolder {
     val files = linkedMapOf<String, ByteArray>()
     val folders = mutableSetOf<String>()

@@ -11,7 +11,7 @@ import org.aevora.agent.link.ShareEntry
 import org.aevora.agent.link.ShareFolder
 
 /**
- * The Aevora Share folder through the Storage Access Framework: the tree the owner picked with
+ * The Novrin Share folder through the Storage Access Framework: the tree the owner picked with
  * ACTION_OPEN_DOCUMENT_TREE, held by a persisted URI permission. No broad storage permission is
  * used. Paths are walked name by name from the tree's root, so nothing outside the tree is
  * reachable. Every failure reads as "nothing there" or false; nothing is thrown to the link.

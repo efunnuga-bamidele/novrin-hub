@@ -1,4 +1,4 @@
-"""GET /health on the admin port: what the Aevora Agent's setup checklist reads on the Hub host.
+"""GET /health on the admin port: what the Novrin Agent's setup checklist reads on the Hub host.
 Counts and flags only. Any app on the Hub host can reach this loopback port, so the answer never
 carries a device name, a key or a grant detail."""
 from starlette.testclient import TestClient

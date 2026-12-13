@@ -1,4 +1,4 @@
-# Aevora Hub laptop adapter: ~/.config/aevora-hub-laptop/config.toml
+# Novrin Hub laptop adapter: ~/.config/aevora-hub-laptop/config.toml
 # Restart the service after a change: systemctl --user restart aevora-hub-laptop
 
 # Shown on the Hub's device list.
@@ -13,5 +13,5 @@ advanced = false
 # docs/AEVORA-AGENT.md in the Aevora repo). Even then each one asks first in assistant.
 input_tools = false
 
-# The Aevora Agent MCP server (stdio). The adapter never switches it on: you do, per session.
+# The Novrin Agent MCP server (stdio). The adapter never switches it on: you do, per session.
 agent_command = ["/usr/bin/aevora-agent-mcp"]

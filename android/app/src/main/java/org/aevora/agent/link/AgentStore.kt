@@ -69,7 +69,7 @@ class AgentStore(private val kv: KeyValueStore) {
         @Synchronized get() = kv.getBoolean(PICKLIST_SEEN) ?: false
         @Synchronized set(value) = kv.putBoolean(PICKLIST_SEEN, value)
 
-    /** The Aevora Share folder's tree URI (Storage Access Framework), or null. Kept across unpairing. */
+    /** The Novrin Share folder's tree URI (Storage Access Framework), or null. Kept across unpairing. */
     var shareTree: String?
         @Synchronized get() = kv.getString(SHARE_TREE)
         @Synchronized set(value) = if (value == null) kv.remove(listOf(SHARE_TREE)) else kv.putString(SHARE_TREE, value)

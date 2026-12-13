@@ -11,7 +11,7 @@ private val LocalExtraColors = staticCompositionLocalOf { LightExtra }
 
 /**
  * The one app theme: Material 3 light and dark schemes built from the brand colour, with dynamic
- * colour off so every device shows the same Aevora colours.
+ * colour off so every device shows the same Novrin colours.
  */
 @Composable
 fun AevoraTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {

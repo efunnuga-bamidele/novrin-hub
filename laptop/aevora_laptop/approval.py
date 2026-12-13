@@ -109,7 +109,7 @@ class DesktopPrompter:
                          "desktop-entry": ("s", "aevora-hub-laptop")}
                 reply = await router.send_and_get_reply(new_method_call(
                     server, "Notify", "susssasa{sv}i",
-                    ("Aevora Hub", 0, "dialog-question", title, html.escape(body),
+                    ("Novrin Hub", 0, "dialog-question", title, html.escape(body),
                      [APPROVE, "Approve", DENY, "Deny"], hints, int(timeout * 1000))))
                 (nid,) = reply.body
                 try:

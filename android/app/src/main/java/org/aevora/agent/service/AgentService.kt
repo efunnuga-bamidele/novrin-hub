@@ -97,7 +97,7 @@ class AgentService : Service() {
             val stop = PendingIntent.getBroadcast(
                 context, 0, Intent(context, StopReceiver::class.java), PendingIntent.FLAG_IMMUTABLE,
             )
-            val text = if (state == LinkState.CONNECTED) "Aevora Agent connected" else "Aevora Agent reconnecting"
+            val text = if (state == LinkState.CONNECTED) "Novrin Agent connected" else "Novrin Agent reconnecting"
             val builder = Notification.Builder(context, CHANNEL)
                 .setSmallIcon(android.R.drawable.stat_notify_sync)
                 .setContentTitle(text)

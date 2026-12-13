@@ -1,4 +1,4 @@
-"""Aevora Agent (`aevora-agent-mcp`) through the official MCP Python client over stdio.
+"""Novrin Agent (`aevora-agent-mcp`) through the official MCP Python client over stdio.
 
 The adapter only wraps the Agent: it starts one `aevora-agent-mcp` per call, and the Agent itself
 refuses every call unless Dele has switched it on for this session (`aevora-agent on`, the
@@ -29,7 +29,7 @@ ARGS = {
 
 # aevora-agent-mcp answers every tools/call with this text (isError) while it is switched off.
 AGENT_OFF_PREFIX = "Aevora Agent is off."
-OFF_REASON = "Aevora Agent is off on the laptop — switch it on there"
+OFF_REASON = "Novrin Agent is off on the laptop — switch it on there"
 
 # What the Agent needs from the session: its on-state lives in $XDG_RUNTIME_DIR and it talks to
 # KWin and the portal on the session bus. Nothing else of the adapter's environment is passed.
@@ -72,7 +72,7 @@ class AgentClient:
             text = " ".join(c.get("text", "") for c in content if c.get("type") == "text").strip()
             if text.startswith(AGENT_OFF_PREFIX):
                 raise AgentOff(OFF_REASON)
-            raise AgentError(text[:300] or "the Aevora Agent reported an error")
+            raise AgentError(text[:300] or "the Novrin Agent reported an error")
         return content
 
     async def windows(self, timeout):

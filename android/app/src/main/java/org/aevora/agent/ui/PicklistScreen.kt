@@ -76,7 +76,7 @@ fun PicklistScreen(app: AgentApplication, onDone: () -> Unit) {
     }
     AevoraScreen(
         title = "Banking and payment apps",
-        subtitle = "Aevora Agent",
+        subtitle = "Novrin Agent",
         scroll = false,
         bottomBar = if (listed == null) null else doneBar, // Done only once the apps are listed
     ) {

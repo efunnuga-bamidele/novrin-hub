@@ -182,7 +182,7 @@ class Laptop:
             return refused
         grant = None
         if decision == guardian.ASK_FIRST:
-            grant, why = await self.approver.ask(msg, "Aevora Hub: approve on this laptop?",
+            grant, why = await self.approver.ask(msg, "Novrin Hub: approve on this laptop?",
                                                  describe(tool, msg["args"]))
             if grant is None:
                 return self._refuse(msg, decision, "denied", why)
@@ -222,7 +222,7 @@ class Laptop:
         except AgentError as exc:
             return self._refuse(req, decision, "error", str(exc))
         except Exception:
-            return self._refuse(req, decision, "error", "the Aevora Agent did not answer in time")
+            return self._refuse(req, decision, "error", "the Novrin Agent did not answer in time")
         if req["tool"] == "list_windows":
             content = hide_secret_titles(content)
         return self._finish(req, decision, "done", {"content": content})

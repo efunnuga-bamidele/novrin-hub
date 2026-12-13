@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install or update Aevora Hub in Termux on an Android tablet or phone, and start it.
+# Install or update Novrin Hub in Termux on an Android tablet or phone, and start it.
 #
 #   bash ~/aevora-hub/hub/termux/install-hub-termux.sh
 #
@@ -20,7 +20,7 @@
 # AEVORA_HUB_SKIP_UPGRADE=1 (skip the Termux package upgrade).
 set -euo pipefail
 
-REPO_URL="${AEVORA_HUB_REPO_URL:-https://github.com/efunnuga-bamidele/aevora-hub.git}"
+REPO_URL="${AEVORA_HUB_REPO_URL:-https://github.com/efunnuga-bamidele/novrin-hub.git}"
 BRANCH="${AEVORA_HUB_BRANCH:-main}"
 REPO="${AEVORA_HUB_DIR:-$HOME/aevora-hub}"
 HOST_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/aevora-hub-host"
@@ -85,7 +85,7 @@ else
     git clone --branch "$BRANCH" "$REPO_URL" "$REPO"
 fi
 [ -f "$REPO/pyproject.toml" ] && [ -f "$REPO/hub/config.example.toml" ] \
-    || die "$REPO does not look like the aevora-hub repository"
+    || die "$REPO does not look like the Novrin Hub repository"
 
 # --- 3. The venv -----------------------------------------------------------------------------
 want="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
@@ -102,7 +102,7 @@ if [ ! -x "$VENV/bin/python" ]; then
     python -m venv --system-site-packages "$VENV"
 fi
 
-say "Installing Aevora Hub into the venv (the first time compiles pydantic-core and"
+say "Installing Novrin Hub into the venv (the first time compiles pydantic-core and"
 echo "    watchfiles with Rust: expect 20 to 60 minutes; keep the screen on and the charger in)"
 # maturin (the Rust build tool pip uses for them) wants the Android API level on Android.
 ANDROID_API_LEVEL="${ANDROID_API_LEVEL:-$(getprop ro.build.version.sdk 2>/dev/null || true)}"
@@ -136,7 +136,7 @@ fi
 if [ ! -e "$SECRETS" ]; then
     umask_was="$(umask)"; umask 077
     cat > "$SECRETS" <<'EOF'
-# GitHub OAuth app credentials for Aevora Hub. Owner-only (chmod 600). Never commit or share.
+# GitHub OAuth app credentials for Novrin Hub. Owner-only (chmod 600). Never commit or share.
 # Fill in the two lines below on this device, without the leading "# ".
 # client_id = "..."
 # client_secret = "..."
@@ -150,7 +150,7 @@ mkdir -p "$LOG_DIR" "$BOOT_DIR"
 BOOT_SCRIPT="$REPO/hub/termux/aevora-hub-boot.sh"
 cat > "$BOOT_DIR/aevora-hub" <<EOF
 #!$PREFIX/bin/sh
-# Termux:Boot starter for Aevora Hub (written by install-hub-termux.sh).
+# Termux:Boot starter for Novrin Hub (written by install-hub-termux.sh).
 exec "$PREFIX/bin/bash" "$BOOT_SCRIPT" boot
 EOF
 chmod 700 "$BOOT_DIR/aevora-hub"
@@ -230,7 +230,7 @@ EOF
 else
     cat <<EOF
 
-Aevora Hub is installed and starting. Logs: $LOG_DIR/
-Check it: aevora-hub status   (and the log above for "Aevora Hub: MCP 127.0.0.1:...")
+Novrin Hub is installed and starting. Logs: $LOG_DIR/
+Check it: aevora-hub status   (and the log above for "Novrin Hub: MCP 127.0.0.1:...")
 EOF
 fi

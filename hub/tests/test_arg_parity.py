@@ -1,5 +1,5 @@
 """The Hub's typed MCP tools must use the arg keys the devices read: the Android Agent's tool
-handlers for phone and tablet tools, Aevora Agent's tool schemas (ARGS in the laptop adapter) for
+handlers for phone and tablet tools, Novrin Agent's tool schemas (ARGS in the laptop adapter) for
 laptop tools.
 
 The Kotlin side is read with simple regexes over the handler sources: ScreenTools reads args with
@@ -123,7 +123,7 @@ def test_laptop_tools_match_the_adapter():
 
 def test_laptop_adapter_reads_only_known_keys():
     """describe() in the adapter shows the args on the approval notification: its keys must be
-    ones Aevora Agent takes."""
+    ones Novrin Agent takes."""
     text = ADAPTER.read_text(encoding="utf-8")
     blocks = re.findall(r'if tool == "(\w+)":(.*?)(?=\n    if |\n    return tool)', text, re.S)
     assert {t for t, _ in blocks} >= {"focus_window", "click", "type_text", "press_keys"}

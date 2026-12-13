@@ -216,7 +216,7 @@ class ChatGptHandoff(
         const val NOT_OPENED = "could not open the ChatGPT app"
         const val NOT_PLACED = "could not put the prompt in ChatGPT's message box"
         const val BAD_ARGS = "bad arguments"
-        const val OPEN_DETAIL = "Opens the ChatGPT app with this prompt in the message box. Aevora never presses Send."
+        const val OPEN_DETAIL = "Opens the ChatGPT app with this prompt in the message box. Novrin never presses Send."
 
         private val ID = Regex("^[A-Za-z0-9_-]{8,64}$")
 
@@ -242,7 +242,7 @@ class ChatGptHandoff(
                 }
             }
             if (clean.length <= MAX_REPLY_CHARS) return clean
-            val note = "\n\n[Aevora cut this reply: it was ${clean.length} characters; only the first part is here.]"
+            val note = "\n\n[Novrin cut this reply: it was ${clean.length} characters; only the first part is here.]"
             var keep = MAX_REPLY_CHARS - note.length
             if (clean[keep - 1].isHighSurrogate()) keep-- // never split a pair
             return clean.substring(0, keep) + note

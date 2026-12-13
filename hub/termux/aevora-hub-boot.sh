@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Start Aevora Hub in Termux: at boot (Termux:Boot runs ~/.termux/boot/aevora-hub, which runs
+# Start Novrin Hub in Termux: at boot (Termux:Boot runs ~/.termux/boot/aevora-hub, which runs
 # this with "boot"), or by hand.
 #
 #   aevora-hub-boot.sh boot        wake lock, then start the Hub (runit service if
@@ -83,18 +83,18 @@ run_loop() {
 start_loop() {
     local pid
     if pid="$(loop_pid)"; then
-        echo "The Aevora Hub loop is already running (pid $pid). Log: $LOG"
+        echo "The Novrin Hub loop is already running (pid $pid). Log: $LOG"
         return 0
     fi
     nohup "$PREFIX/bin/bash" "$SELF" loop > /dev/null 2>&1 &
     echo "$!" > "$PIDFILE"  # now, so a second start right after this sees it
-    echo "Aevora Hub started in a restart loop (pid $!). Log: $LOG"
+    echo "Novrin Hub started in a restart loop (pid $!). Log: $LOG"
 }
 
 stop_loop() {
     local pid
     if pid="$(loop_pid)"; then
-        kill "$pid" && echo "Stopped the Aevora Hub loop (pid $pid)."
+        kill "$pid" && echo "Stopped the Novrin Hub loop (pid $pid)."
     fi
     rm -f "$PIDFILE"
 }
@@ -129,7 +129,7 @@ start_hub() {
         done
         if sv up aevora-hub; then
             note "start: runit service up"
-            echo "Aevora Hub started (runit). Log: ${LOG_DIR}/sv/current"
+            echo "Novrin Hub started (runit). Log: ${LOG_DIR}/sv/current"
         else
             echo "runit is not running yet. Close Termux completely (type exit in every session)"
             echo "and open it again; then tap Start Hub again."
@@ -144,7 +144,7 @@ stop_hub() {
     if have_service; then
         export SVDIR="$PREFIX/var/service"
         sv down aevora-hub && note "stop: runit service down" \
-            && echo "Aevora Hub stopped. It starts again at the next boot (sv-disable aevora-hub keeps it off)."
+            && echo "Novrin Hub stopped. It starts again at the next boot (sv-disable aevora-hub keeps it off)."
     fi
     stop_loop
 }

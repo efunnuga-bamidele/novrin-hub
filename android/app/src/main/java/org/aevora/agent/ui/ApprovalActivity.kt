@@ -81,7 +81,7 @@ import org.aevora.agent.ui.theme.AevoraTheme
  * and gate; only its body differs.
  *
  * Once its card is answered, expired, cancelled or killed the card leaves for good, with its own
- * task ([close]), whether or not it is on screen, so no Aevora window stays behind; a notice left
+ * task ([close]), whether or not it is on screen, so no Novrin window stays behind; a notice left
  * unread when the owner moves away goes too.
  */
 class ApprovalActivity : ComponentActivity() {
@@ -290,7 +290,7 @@ class ApprovalActivity : ComponentActivity() {
         )
         AevoraScreen(
             title = "Approval needed",
-            subtitle = "Aevora Agent on ${Build.MODEL}",
+            subtitle = "Novrin Agent on ${Build.MODEL}",
             bottomBar = {
                 ArmIndicator(live, armed)
                 message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
@@ -423,7 +423,7 @@ class ApprovalActivity : ComponentActivity() {
     private fun FullControlBody(card: ApprovalCard, fullControl: FullControlCard) {
         var limit by remember { mutableStateOf<Int?>(null) }
         LaunchedEffect(Unit) { limit = withContext(Dispatchers.IO) { app.store.fullControlDailyLimit } }
-        Text("Give Aevora Full control of ChatGPT?", style = MaterialTheme.typography.headlineSmall)
+        Text("Give Novrin Full control of ChatGPT?", style = MaterialTheme.typography.headlineSmall)
         Text("For: ${fullControl.scopeText}", style = MaterialTheme.typography.titleMedium)
         TierBadge(card.category, card.tier)
         InfoCard(container = MaterialTheme.colorScheme.surfaceVariant) {
@@ -451,7 +451,7 @@ class ApprovalActivity : ComponentActivity() {
     @Composable
     private fun NoticeScreen(text: String) {
         AevoraScreen(
-            title = "Aevora Agent",
+            title = "Novrin Agent",
             subtitle = "Approval request",
             bottomBar = {
                 Button(onClick = { close() }, modifier = Modifier.fillMaxWidth().height(BUTTON_HEIGHT)) { Text("Close") }
@@ -471,7 +471,7 @@ class ApprovalActivity : ComponentActivity() {
     private fun LockedScreen(view: LockedCardView, now: Long) {
         AevoraScreen(
             title = "Approval needed",
-            subtitle = "Aevora Agent",
+            subtitle = "Novrin Agent",
             bottomBar = {
                 message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

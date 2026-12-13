@@ -24,7 +24,7 @@ object TermuxCommands {
     const val HUB_CLI = "$HOME/.local/share/aevora-hub-host/venv/bin/aevora-hub"
 
     /** First install only, typed (or pasted) by the owner in Termux; never sent by the app. */
-    const val CLONE = "pkg install -y git && git clone https://github.com/efunnuga-bamidele/aevora-hub.git ~/aevora-hub"
+    const val CLONE = "pkg install -y git && git clone https://github.com/efunnuga-bamidele/novrin-hub.git ~/aevora-hub"
 
     /** Lets other apps run commands in Termux (its allow-external-apps property); typed by the owner in Termux. */
     const val ALLOW_EXTERNAL_APPS =

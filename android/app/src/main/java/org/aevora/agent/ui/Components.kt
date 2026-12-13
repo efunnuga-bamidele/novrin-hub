@@ -43,10 +43,10 @@ import org.aevora.agent.R
 import org.aevora.agent.ui.theme.AevoraBrand
 import org.aevora.agent.ui.theme.AevoraTheme
 
-/** Shared look for every Aevora screen: the brand bar, section headers, cards and status icons. */
+/** Shared look for every Novrin screen: the brand bar, section headers, cards and status icons. */
 enum class StatusTone { OK, WARN, ERROR }
 
-/** The launcher mark (the open "A" in a ring) on a round background. */
+/** The launcher mark (the Novrin N with its ice-blue accent) on a round background. */
 @Composable
 fun AppMark(size: Dp, container: Color = AevoraBrand) {
     Box(Modifier.size(size).clip(CircleShape).background(container)) {

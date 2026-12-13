@@ -144,9 +144,9 @@ class ScreenToolsTest {
     @Test
     fun refusalsAboutTheAppInFrontSayWhatTheDeviceSaw() {
         screen.windowList = listOf(window(7, "org.aevora.agent", active = true, focused = true, cls = card))
-        assertEquals("the Aevora Agent app is in front (seen: org.aevora.agent/ApprovalActivity)", reason(tools.check("open_app")!!))
+        assertEquals("the Novrin Agent app is in front (seen: org.aevora.agent/ApprovalActivity)", reason(tools.check("open_app")!!))
         assertEquals(
-            "the Aevora Agent app is in front (seen: org.aevora.agent/ApprovalActivity)",
+            "the Novrin Agent app is in front (seen: org.aevora.agent/ApprovalActivity)",
             reason(tools.checkFront(guardian.tools.getValue("list_notifications"))!!),
         )
         screen.windowList = listOf(window(1, "com.android.chrome", active = false, focused = false))
