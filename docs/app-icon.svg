@@ -3,7 +3,7 @@
        108 adaptive-icon viewport (same transform as res/drawable/ic_launcher_foreground.xml). -->
   <defs><clipPath id="c"><circle cx="54" cy="54" r="54"/></clipPath></defs>
   <g clip-path="url(#c)">
-    <rect width="108" height="108" fill="#2F6FEB"/>
+    <rect width="108" height="108" fill="#3F2D8C"/>
     <g transform="translate(22 22) scale(4)">
       <path fill="#FFFFFF" d="M2.75 14.25L2.75 3.02C2.75 2.319 3.319 1.75 4.02 1.75C4.416 1.75 4.79 1.935 5.03 2.25L11 10.079L11 1.75L13.25 1.75L13.25 12.98C13.25 13.681 12.681 14.25 11.98 14.25C11.584 14.25 11.21 14.065 10.97 13.75L5 5.921L5 14.25Z"/>
       <path fill="#8BD6F3" d="M7.631 5.661L10.158 8.974L8.369 10.339L5.842 7.026Z"/>
