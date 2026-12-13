@@ -1,4 +1,4 @@
-# Aevora Hub in Termux
+# Novrin Hub in Termux
 
 Runs the Hub on an Android tablet or phone. The step-by-step guide for setting up a device is
 [`docs/SETUP-HUB.md`](../../docs/SETUP-HUB.md); this page says what the scripts do.

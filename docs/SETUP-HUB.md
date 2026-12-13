@@ -1,11 +1,16 @@
 # Setting up the Hub on your tablet or phone
 
-This guide puts Aevora Hub on an Android device, in Termux, and connects it to Claude.
+This guide puts Novrin Hub on an Android device, in Termux, and connects it to Claude.
 
 - **A. Galaxy Tab S9 FE** is the usual home for the Hub. Keep it at home, on charge.
 - **B. POCO X7** works the same way. Where the steps differ, they are marked **(A)** or **(B)**.
 
 Only one Hub runs at a time. The section *Moving the Hub* explains how to switch.
+
+Commands, package names and folders still use the old `aevora` name; that is expected.
+If you already have a clone in `~/aevora-hub`, it keeps pulling fine, because GitHub sends the old
+address on to the new one. If you like, you can point it at the new address (optional):
+`cd ~/aevora-hub && git remote set-url origin https://github.com/efunnuga-bamidele/novrin-hub`
 
 Take your time with it. Each step is short, and you can stop between steps. The steps marked
 "check" are things nobody has been able to try on a real device yet. If one of them does not
@@ -81,7 +86,7 @@ On any device, in a browser signed in to GitHub:
 1. Open <https://github.com/settings/developers>, choose **OAuth Apps**, then **New OAuth App**.
    (The direct address is <https://github.com/settings/applications/new>.)
 2. Fill in:
-   - Application name: `Aevora Hub`
+   - Application name: `Novrin Hub`
    - Homepage URL: `https://aevora-hub.<tailnet>`
    - Authorization callback URL: `https://aevora-hub.<tailnet>/auth/callback`
 3. Press **Register application**.
@@ -97,7 +102,7 @@ In Termux, type:
 
 ```sh
 pkg install -y git
-git clone https://github.com/efunnuga-bamidele/aevora-hub.git ~/aevora-hub
+git clone https://github.com/efunnuga-bamidele/novrin-hub.git ~/aevora-hub
 bash ~/aevora-hub/hub/termux/install-hub-termux.sh
 ```
 
@@ -152,7 +157,7 @@ bash ~/aevora-hub/hub/termux/install-hub-termux.sh
    tail ~/.local/state/aevora-hub/sv/current
    ```
 
-   The log should show `Aevora Hub: MCP 127.0.0.1:8710/mcp, devices 127.0.0.1:8711, admin 127.0.0.1:8712`.
+   The log should show `Novrin Hub: MCP 127.0.0.1:8710/mcp, devices 127.0.0.1:8711, admin 127.0.0.1:8712`.
    If `sv` says runit is not running, type `exit` in every Termux session and open Termux
    again.
 
@@ -184,12 +189,12 @@ Never publish 8711 or 8712 with Funnel.
 ## 8. Add the connector in Claude
 
 1. In Claude: **Settings → Connectors → Add custom connector**.
-2. Name: `Aevora Hub`. URL: `https://aevora-hub.<tailnet>/mcp`
-3. Press **Connect**. GitHub asks you to sign in and approve **Aevora Hub**. Only the GitHub
+2. Name: `Novrin Hub`. URL: `https://aevora-hub.<tailnet>/mcp`
+3. Press **Connect**. GitHub asks you to sign in and approve **Novrin Hub**. Only the GitHub
    account whose id is in `allowed_github_ids` is let in. The Hub accepts only Claude's
    connector callback (`allowed_client_redirect_uris`, default
    `https://claude.ai/api/mcp/auth_callback`), so other apps cannot register with it.
-4. In a chat, ask Claude to "list my Aevora devices". The list is empty until step 9.
+4. In a chat, ask Claude to "list my Novrin devices". The list is empty until step 9.
 
 ## 9. Pair your devices
 
@@ -202,12 +207,12 @@ In Termux on the Hub device:
 ```sh
 aevora-hub pair phone              # a device in your tailnet (the phone, or another tablet)
 aevora-hub pair laptop --kind laptop
-aevora-hub pair tablet --local     # the Aevora Agent on this same Hub device
+aevora-hub pair tablet --local     # the Novrin Agent on this same Hub device
 ```
 
 Each prints a QR code and, under it, one line of text (the same thing).
 
-**Phone or tablet:** in the Aevora Agent app on that device, scan the QR code from the Termux
+**Phone or tablet:** in the Novrin Agent app on that device, scan the QR code from the Termux
 screen. If it does not scan, long-press the line of text in Termux, copy it, and paste it into the
 Agent. The device needs the official Tailscale app connected, so it can reach
 `wss://aevora-hub.<tailnet>:8711`.
@@ -217,7 +222,7 @@ the pairing line, copy the line from Termux and get it to the laptop privately, 
 Taildrop (Termux: `termux-clipboard-set`, or long-press → Copy, then Share → Tailscale). It works
 once and only for 10 minutes. The laptop needs Tailscale connected.
 
-**The Hub device's own Aevora Agent:** TailSocks does not use Android's VPN slot, so apps on the
+**The Hub device's own Novrin Agent:** TailSocks does not use Android's VPN slot, so apps on the
 Hub device cannot reach the tailnet address. `--local` gives a code that dials
 `ws://127.0.0.1:8711` instead. Copy the line in Termux and paste it into the Agent on the same
 device.
@@ -235,9 +240,9 @@ The admin page (`https://aevora-hub.<tailnet>:8712`, or `http://127.0.0.1:8712` 
 device) is read-only: it shows the paired devices, whether each is online, whether the Hub is
 switched off, and any Full control grant. It cannot pair or change anything.
 
-## Setup checklist (in the Aevora Agent)
+## Setup checklist (in the Novrin Agent)
 
-The Aevora Agent app has a **Setup checklist** (button on its main screen; it also opens by itself
+The Novrin Agent app has a **Setup checklist** (button on its main screen; it also opens by itself
 the first time). Each row has a light, a short reason and one button:
 
 - **green**: done; **amber**: optional, or worth a look; **red**: needs fixing.

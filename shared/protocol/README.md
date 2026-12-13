@@ -1,4 +1,4 @@
-# Aevora Hub device protocol v1
+# Novrin Hub device protocol v1
 
 `schema.json` (JSON Schema 2020-12) defines every message. Python reference:
 `shared/aevora_shared/protocol.py`. The Kotlin side must produce the same bytes.

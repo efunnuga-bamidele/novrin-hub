@@ -1,4 +1,4 @@
-# Working rules for Aevora Hub
+# Working rules for Novrin Hub
 
 Owner: Dele. Read `PROJECT_STATE.md` first, then the parts of `docs/DESIGN.md` your task names.
 

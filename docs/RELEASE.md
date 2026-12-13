@@ -1,4 +1,4 @@
-# Releasing the Aevora Agent (Android)
+# Releasing the Novrin Agent (Android)
 
 A release is a signed APK on the repository's **Releases** page, built by
 `.github/workflows/release.yml`. You set it up once (steps 1 to 3), then each release is one
@@ -35,7 +35,7 @@ the `.b64` file once the secret is saved in step 3.
 ## 3. Add the four secrets on GitHub
 
 In the browser: open the repository on GitHub, then **Settings > Secrets and variables > Actions**
-(the address is `https://github.com/efunnuga-bamidele/aevora-hub/settings/secrets/actions`).
+(the address is `https://github.com/efunnuga-bamidele/novrin-hub/settings/secrets/actions`).
 For each row, press **New repository secret**, type the name exactly, paste the value, and press
 **Add secret**:
 
@@ -63,7 +63,7 @@ git push -u origin release/v0.1.0
 **Create branch: release/v0.1.0 from main**.)
 
 The **Actions** tab shows the `release` run (a few minutes). It runs the unit tests, builds and
-signs the APK, and publishes release `v0.1.0` with two files: `aevora-agent-0.1.0.apk` and
+signs the APK, and publishes release `v0.1.0` with two files: `novrin-agent-0.1.0.apk` and
 `SHA256SUMS.txt`. Versions below 1.0.0 are marked as pre-releases.
 
 - The version shown in the app (versionName) is the branch's `X.Y.Z`.
