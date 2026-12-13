@@ -8,7 +8,7 @@ Last updated: 8 Dec 2026 (end of Phase 2). Read this first in any new session.
 > person sees changed (names, the launcher icon, the cobalt theme). Internal identifiers keep the
 > old name so the update installs over the existing app with no re-pairing: the Android package
 > `org.aevora.agent`, the Python packages `aevora_*`, the `aevora-*` commands, folders, config keys,
-> environment variables and the signature domain `aevora-sig-v2`.
+> environment variables and the protocol's signature domain string.
 
 ## Decisions (Gate 1, 8 Dec 2026)
 
