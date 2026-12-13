@@ -7,8 +7,7 @@ All notable changes are listed here. Versions follow SemVer once the first relea
 ## 0.1.7
 
 - feat: renamed to Novrin. The app is now **Novrin Agent** and the Hub **Novrin Hub** everywhere a person sees them (app label, screens, notifications, approval cards, Quick Settings tile, accessibility description, MCP server name, CLI and admin page, laptop adapter, docs). The repository is `efunnuga-bamidele/novrin-hub` and releases ship `novrin-agent-<version>.apk`. Package names, commands, folders, config keys and the signature domain keep the old `aevora` name, so this update installs over 0.1.6 with no re-pairing.
-- feat(android): new launcher icon: the Novrin N in white with an ice-blue accent on cobalt, with a monochrome layer for Android 13 themed icons.
-- feat(android): cobalt theme: primary #2F6FEB (lighter #7FA8F5 in dark mode) with ice blue #8BD6F3 accents; status colours unchanged.
+- feat(android): new launcher icon: the Novrin N in white with an ice-blue accent on the purple background, with a monochrome layer for Android 13 themed icons.
 
 ## 0.1.6
 
