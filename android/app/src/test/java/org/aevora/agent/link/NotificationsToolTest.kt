@@ -109,7 +109,7 @@ class NotificationsToolTest {
         val outcome = tool.run()
         assertEquals(ResultStatus.ERROR, outcome.status)
         assertEquals(
-            "notification reader not started; open Aevora Agent and tap Restart reader",
+            "notification reader not started; open Novrin Agent and tap Restart reader",
             outcome.body.jsonObject.str("reason"),
         )
         assertEquals(0, source.reads)

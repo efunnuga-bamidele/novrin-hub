@@ -1,4 +1,4 @@
-"""aevora-laptop: link this Aevora laptop to Aevora Hub.
+"""aevora-laptop: link this Novrin laptop to Novrin Hub.
 
   aevora-laptop pair     paste the one-line pairing payload from the Hub host (aevora-hub pair laptop --kind laptop)
   aevora-laptop run      stay linked to the Hub (the systemd user service runs this)

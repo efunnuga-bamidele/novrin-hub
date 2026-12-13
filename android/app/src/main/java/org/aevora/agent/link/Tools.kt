@@ -65,6 +65,6 @@ class NotificationsTool(private val guardian: Guardian, private val source: Noti
         const val TEXT_CHARS = 300
         const val HIDDEN = "[hidden]"
         const val ACCESS_OFF = "notification access is off"
-        const val READER_NOT_STARTED = "notification reader not started; open Aevora Agent and tap Restart reader"
+        const val READER_NOT_STARTED = "notification reader not started; open Novrin Agent and tap Restart reader"
     }
 }

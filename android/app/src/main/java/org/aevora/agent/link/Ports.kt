@@ -207,11 +207,11 @@ interface AppLauncher {
     fun label(packageName: String): String
 }
 
-/** One entry of the Aevora Share folder; [modified] is whole Unix seconds (0 when unknown). */
+/** One entry of the Novrin Share folder; [modified] is whole Unix seconds (0 when unknown). */
 data class ShareEntry(val name: String, val folder: Boolean, val size: Long, val modified: Long)
 
 /**
- * The Aevora Share folder the owner chose (a Storage Access Framework tree on the device). Every
+ * The Novrin Share folder the owner chose (a Storage Access Framework tree on the device). Every
  * [path] is a list of plain names under the folder, already checked by [SharePath]; the empty
  * list is the folder itself.
  */

@@ -50,7 +50,7 @@ data class FullControlCard(val scope: String, val scopeText: String, val lines: 
                 scope, text,
                 listOf(
                     CardLine(WARNING, bold = true),
-                    CardLine("Let Aevora type, press Send and read ChatGPT's replies $text."),
+                    CardLine("Let Novrin type, press Send and read ChatGPT's replies $text."),
                     CardLine("At the daily limit below, the hand-off goes back to Ask me (you press Send)."),
                 ),
             )

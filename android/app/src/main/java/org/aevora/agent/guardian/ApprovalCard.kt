@@ -37,7 +37,7 @@ data class ApprovalCard(
 
     companion object {
         /** The only words shown about a request on the lock screen, in the card and its notification. */
-        fun lockedTitle(device: String) = "Aevora request on $device \u2014 unlock to view"
+        fun lockedTitle(device: String) = "Novrin request on $device \u2014 unlock to view"
 
         const val PREVIEW_CHARS = 200
 
@@ -54,11 +54,11 @@ data class ApprovalCard(
             "back" to "Press Back",
             "home" to "Go to the home screen",
             "type_text" to "Type text",
-            "put_file" to "Put a file in the Aevora Share folder",
+            "put_file" to "Put a file in the Novrin Share folder",
             "reply_notification" to "Send a reply to a notification",
             "delete_file" to "Delete a file",
             "chatgpt_open" to "Put this prompt in ChatGPT (you press Send)",
-            FullControlCard.TOOL to "Give Aevora Full control of ChatGPT",
+            FullControlCard.TOOL to "Give Novrin Full control of ChatGPT",
         )
 
         /** Arg names that say who or what the action is aimed at, most specific first. */

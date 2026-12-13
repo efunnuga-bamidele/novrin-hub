@@ -1,14 +1,14 @@
-# Aevora Hub: laptop adapter
+# Novrin Hub: laptop adapter
 
-Links Dele's Aevora laptop to Aevora Hub. It wraps **Aevora Agent** (`/usr/bin/aevora-agent-mcp`,
+Links Dele's Novrin laptop to Novrin Hub. It wraps **Novrin Agent** (`/usr/bin/aevora-agent-mcp`,
 stdio MCP) with the official MCP Python client, and dials out to the Hub over the tailnet (wss),
 like the phone. The Hub never connects in.
 
 ## What it can do
 
-Only what Aevora Agent has, and only while you have switched Aevora Agent on for this session
+Only what Novrin Agent has, and only while you have switched Novrin Agent on for this session
 (Control Centre tile, `aevora-agent on`). The adapter cannot switch it on. When it is off, every
-request is answered "Aevora Agent is off on the laptop — switch it on there".
+request is answered "Novrin Agent is off on the laptop — switch it on there".
 
 | Tool | Category · tier | Assistant (default) |
 |---|---|---|
@@ -31,7 +31,7 @@ out of notification history) and never written to the log.
 ## Install
 
 ```bash
-git clone https://github.com/efunnuga-bamidele/aevora-hub.git ~/aevora-hub
+git clone https://github.com/efunnuga-bamidele/novrin-hub.git ~/aevora-hub
 ~/aevora-hub/laptop/install-laptop.sh
 ```
 

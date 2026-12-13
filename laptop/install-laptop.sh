@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the Aevora Hub laptop adapter for the signed-in user only (safe to run again).
+# Install the Novrin Hub laptop adapter for the signed-in user only (safe to run again).
 #
 # Everything stays in the user's home: a Python venv in ~/.local/share/aevora-hub-laptop/venv,
 # config in ~/.config/aevora-hub-laptop/, a systemd *user* unit. The system image, its packages
@@ -39,7 +39,7 @@ fi
 # 3. The systemd user unit (rewritten each time, so a moved venv path is picked up).
 cat > "$UNIT_DIR/$UNIT.tmp" <<EOF
 [Unit]
-Description=Aevora Hub laptop adapter (links this laptop to Aevora Hub)
+Description=Novrin Hub laptop adapter (links this laptop to Novrin Hub)
 After=graphical-session.target
 PartOf=graphical-session.target
 

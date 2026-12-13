@@ -138,8 +138,8 @@ jobs:
       - name: Name the APK and write its checksum
         run: |
           mkdir -p ../dist
-          cp "$APK" "../dist/aevora-agent-$VERSION.apk"
-          cd ../dist && sha256sum "aevora-agent-$VERSION.apk" > SHA256SUMS.txt && cat SHA256SUMS.txt
+          cp "$APK" "../dist/novrin-agent-$VERSION.apk"
+          cd ../dist && sha256sum "novrin-agent-$VERSION.apk" > SHA256SUMS.txt && cat SHA256SUMS.txt
 
       - name: Publish the release
         working-directory: .
@@ -148,8 +148,8 @@ jobs:
         run: |
           flags=()
           if [ "${VERSION%%.*}" = "0" ]; then flags+=(--prerelease); fi # below 1.0.0
-          gh release create "v$VERSION" "dist/aevora-agent-$VERSION.apk" dist/SHA256SUMS.txt \
+          gh release create "v$VERSION" "dist/novrin-agent-$VERSION.apk" dist/SHA256SUMS.txt \
             --target "$GITHUB_SHA" \
-            --title "Aevora Agent $VERSION" \
-            --notes "Signed release build of the Aevora Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build)." \
+            --title "Novrin Agent $VERSION" \
+            --notes "Signed release build of the Novrin Agent for Android. Check the APK's SHA-256 against SHA256SUMS.txt before installing. Every release is signed with the same key, so it installs over the previous release (not over a debug or test build)." \
             "${flags[@]}"

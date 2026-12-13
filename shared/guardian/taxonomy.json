@@ -137,7 +137,7 @@
       "id": "file_write",
       "tier": 2,
       "origin": "hub",
-      "description": "Put a file in the Aevora Share folder."
+      "description": "Put a file in the Novrin Share folder."
     },
     {
       "name": "AI_HANDOFF",

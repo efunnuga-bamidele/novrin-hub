@@ -1,4 +1,4 @@
-"""Fake Aevora Hub: a small WebSocket server for testing device agents against the protocol.
+"""Fake Novrin Hub: a small WebSocket server for testing device agents against the protocol.
 
     python tools/fakehub/fakehub.py [--host 127.0.0.1] [--port 8765] [--state-dir .scratch/fakehub]
 
@@ -325,7 +325,7 @@ async def _run(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Fake Aevora Hub for device testing.")
+    parser = argparse.ArgumentParser(description="Fake Novrin Hub for device testing.")
     parser.add_argument("--host", default="127.0.0.1", help="bind address (tailnet IP later)")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--state-dir", default=".scratch/fakehub")

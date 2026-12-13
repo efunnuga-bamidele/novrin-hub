@@ -60,7 +60,7 @@ def encrypt(data, passphrase):
 
 def decrypt(blob, passphrase):
     if len(blob) < HEADER_LEN + 16 or not blob.startswith(MAGIC):
-        raise BundleError("This is not an Aevora Hub bundle.")
+        raise BundleError("This is not an Novrin Hub bundle.")
     version = blob[len(MAGIC)]
     if version not in SCRYPT:
         raise BundleError(f"Bundle version {version} is not supported by this Hub.")

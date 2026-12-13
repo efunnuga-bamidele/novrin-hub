@@ -1,1 +1,1 @@
-"""Shared Aevora Hub code: the Guardian taxonomy and the device protocol."""
+"""Shared Novrin Hub code: the Guardian taxonomy and the device protocol."""

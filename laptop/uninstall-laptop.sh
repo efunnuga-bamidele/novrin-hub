@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove the Aevora Hub laptop adapter for the signed-in user.
+# Remove the Novrin Hub laptop adapter for the signed-in user.
 #   uninstall-laptop.sh           stop and remove the service, venv and command; keep the
 #                                 device key, pairing and config (reinstalling needs no new pairing)
 #   uninstall-laptop.sh --purge   also delete the device key, pairing and config

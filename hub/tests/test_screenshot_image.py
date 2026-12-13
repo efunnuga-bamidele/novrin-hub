@@ -52,7 +52,7 @@ async def test_oversize_screenshot_is_an_error_without_the_data(hub, mcp):
                                  "image_base64": _b64(big)})
     assert out.is_error
     text = out.content[0].text
-    assert "screenshot too large (901 KB); update Aevora Agent on the device" in text
+    assert "screenshot too large (901 KB); update Novrin Agent on the device" in text
     assert len(text) < 500 and not any(isinstance(c, ImageContent) for c in out.content)
 
 

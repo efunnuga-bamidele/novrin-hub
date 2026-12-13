@@ -4,7 +4,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import org.aevora.agent.AgentApplication
 
-/** Quick Settings tile "Aevora Agent": a tap while on is the kill switch. Turning on is in the app. */
+/** Quick Settings tile "Novrin Agent": a tap while on is the kill switch. Turning on is in the app. */
 class KillTileService : TileService() {
     private val store get() = (application as AgentApplication).store
 

@@ -90,7 +90,7 @@ class BringBackActivity : ComponentActivity() {
         val shown = view
         AevoraScreen(
             title = "Bring ChatGPT's reply back",
-            subtitle = "Aevora Agent",
+            subtitle = "Novrin Agent",
             bottomBar = {
                 message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

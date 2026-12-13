@@ -1,13 +1,21 @@
-# Aevora Hub: project state
+# Novrin Hub: project state
 
 Last updated: 8 Dec 2026 (end of Phase 2). Read this first in any new session.
+
+> **Renamed to Novrin (13 Dec 2026).** Dele's OS project Aevora is now called Novrin (aevora.com
+> belonged to someone else), so this project is now Novrin Hub and the GitHub repository is
+> `efunnuga-bamidele/novrin-hub` (was `aevora-hub`; GitHub redirects the old address). Only what a
+> person sees changed (names, the launcher icon, the cobalt theme). Internal identifiers keep the
+> old name so the update installs over the existing app with no re-pairing: the Android package
+> `org.aevora.agent`, the Python packages `aevora_*`, the `aevora-*` commands, folders, config keys,
+> environment variables and the protocol's signature domain string.
 
 ## Decisions (Gate 1, 8 Dec 2026)
 
 - Hub runs in Termux on the Galaxy Tab S9 FE (kept on charge at home), so it works while the laptop is off.
 - Public front door: Tailscale Funnel through TailSocks (F-Droid). Everything else tailnet-only.
 - Connector sign-in: GitHub OAuth, one allowed login.
-- Repository: `efunnuga-bamidele/aevora-hub`. Created **private** on 8 Dec because this build session
+- Repository: `efunnuga-bamidele/novrin-hub`. Created **private** on 8 Dec because this build session
   can only create private repositories; Dele intends it to be public and can switch it in
   GitHub Settings > General > Danger Zone > Change visibility.
 - Send to ChatGPT hand-off: added to the design (section 12), Phase 3. Full control carries an

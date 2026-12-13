@@ -97,7 +97,7 @@ class FilesToolTest {
         for (name in FilesTool.TOOLS) {
             val o = tool.run(req(name, "path" to s("notes.txt"), "base64" to b64(byteArrayOf(1))))
             assertEquals(ResultStatus.ERROR, o.status)
-            assertEquals("choose the Aevora Share folder first", reason(o))
+            assertEquals("choose the Novrin Share folder first", reason(o))
         }
         assertEquals(emptyList<List<String>>(), share.touched)
     }
@@ -167,7 +167,7 @@ class FilesToolTest {
         assertEquals(FilesTool.NOT_A_FILE, reason(tool.run(req(FilesTool.DELETE_FILE, "path" to s("docs")))))
         assertEquals(FilesTool.NO_FILE, reason(tool.run(req(FilesTool.DELETE_FILE, "path" to s("gone.txt")))))
         assertEquals(
-            "Deletes docs/report.txt from the Aevora Share folder. This cannot be undone.",
+            "Deletes docs/report.txt from the Novrin Share folder. This cannot be undone.",
             tool.cardDetail(req(FilesTool.DELETE_FILE, "path" to s("docs/report.txt"))),
         )
         assertEquals(ResultStatus.DONE, tool.run(req(FilesTool.DELETE_FILE, "path" to s("docs/report.txt"))).status)

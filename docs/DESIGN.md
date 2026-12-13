@@ -1,11 +1,11 @@
-# Aevora Hub — Phase 1 design (draft for Gate 1 and Gate 2)
+# Novrin Hub — Phase 1 design (draft for Gate 1 and Gate 2)
 
 Status: **proposal, not built.** Nothing is coded or pushed until Dele says yes.
 Date: 8 Dec 2026. Base: `aevora_` at `adde21f` (Release thirteen merge).
 
 ## 0. In one paragraph
 
-Aevora Hub is one remote MCP connector that Claude can use from any chat (phone, tablet, PC).
+Novrin Hub is one remote MCP connector that Claude can use from any chat (phone, tablet, PC).
 Claude calls the Hub over HTTPS; the Hub checks who is calling, applies the per-device rules,
 writes the audit row, and passes the request over your private Tailscale network to the device
 that should act. Each device runs a small agent that **makes the final decision itself** and shows
@@ -19,7 +19,7 @@ the Hub, so they never open a port.
 | F1 | Claude's custom connectors are called **from Anthropic's cloud**, not from your phone. A Tailscale-only (private) address is unreachable for Claude. | The Hub needs **one public HTTPS front door** (just `/mcp` and the sign-in paths). Everything else stays private on the tailnet. |
 | F2 | Claude's private-network option (MCP tunnels) is an Enterprise-only research preview. | Not available on Max. Use Tailscale Funnel or Cloudflare Tunnel instead (option B). |
 | F3 | A public connector must have real sign-in. Claude supports OAuth (its own published client identity, or automatic registration). | Hub uses OAuth with **only your account allowed** (option C). |
-| F4 | Today's Aevora Agent (`aevora-agent-mcp`) is **stdio only**, off by default, switched on per session by you; input tools wait on the ydotool decision (L4). | The Hub **wraps** it through a small laptop adapter. It cannot switch the Agent on for you, and click/type stay off until L4 is a yes. |
+| F4 | Today's Novrin Agent (`aevora-agent-mcp`) is **stdio only**, off by default, switched on per session by you; input tools wait on the ydotool decision (L4). | The Hub **wraps** it through a small laptop adapter. It cannot switch the Agent on for you, and click/type stay off until L4 is a yes. |
 | F5 | ECHO's Guardian already has the right taxonomy: categories, tiers 0–5, presets, floors, single-use HMAC grants bound to exact arguments, kill switch, `audit.db`. It was ported *from* an Android Guardian, so it maps back cleanly. | Hub and Android Agent **reuse the same categories, tiers and floors** (one shared JSON taxonomy generated from `echo_core/guardian.py`). |
 | F6 | Android: a sideloaded app that uses Accessibility hits "Restricted settings" (one-time manual allow). Samsung **Auto Blocker** blocks sideloaded installs. HyperOS (POCO X7) kills background services unless Autostart is on and battery is "No restrictions". | Covered in the setup guide; the app checks these on start and tells you which one is missing. |
 | F7 | If the Hub lives on the laptop, phone and tablet are unreachable while the laptop sleeps. | Option A: start on the laptop, packaged as one container so it can move to an always-on box later. |
@@ -59,7 +59,7 @@ Hub: **Python + FastMCP** (same language as ECHO, so the Guardian taxonomy and a
 flowchart LR
   C["Claude chat<br/>(phone · tablet · PC)"] -->|"HTTPS MCP + OAuth"| AC[Anthropic cloud]
   AC -->|"public HTTPS :443 /mcp only"| F["Tailscale Funnel<br/>(TailSocks on the tablet)"]
-  F --> H["Aevora Hub in Termux on Tab S9 FE<br/>router · policy · audit · kill"]
+  F --> H["Novrin Hub in Termux on Tab S9 FE<br/>router · policy · audit · kill"]
   GH[GitHub OAuth] -.->|"sign-in, your login only"| H
   LA["Laptop adapter → aevora-agent-mcp<br/>(owner switches on)"] -->|"tailnet WSS, dials out, device-signed"| H
   P["Android Agent · POCO X7"] -->|"tailnet WSS, dials out, device-signed"| H
@@ -168,7 +168,7 @@ If nobody answers the card within 120 s the action is **denied**, and Claude is 
 
 **Hub:** `list_devices` (online, battery, preset), `get_audit` (recent rows).
 
-**Laptop** (through Aevora Agent, only while you have switched it on): `screenshot` (KDE's own
+**Laptop** (through Novrin Agent, only while you have switched it on): `screenshot` (KDE's own
 consent prompt), `list_windows`, `focus_window`. `click`, `type_text`, `press_keys` appear only
 after the L4 ydotool decision.
 
@@ -183,10 +183,10 @@ after the L4 ydotool decision.
 | `screenshot` | READ · 1 | **always** ask (nothing in it is hidden) |
 | `tap`, `scroll`, `back`, `home` | TAP · 3 | ask |
 | `type_text` | TYPE_TEXT · 3 | ask, exact text on card |
-| `list_files`, `get_file` (Aevora Share folder only) | READ · 1 | ask |
-| `put_file` (Aevora Share folder only) | WRITE · 2 | ask |
+| `list_files`, `get_file` (Novrin Share folder only) | READ · 1 | ask |
+| `put_file` (Novrin Share folder only) | WRITE · 2 | ask |
 | `reply_notification` | SEND · 3 | **always** ask (floor) |
-| `delete_file` (Aevora Share only) | DELETE · 4 | always ask |
+| `delete_file` (Novrin Share only) | DELETE · 4 | always ask |
 | settings, install, payments | 4–5 | blocked |
 
 Files use one folder you pick once (Android's storage picker), not "all files" access.
@@ -262,7 +262,7 @@ Requirement: keep working while the laptop is away, asleep or off; completely fr
 | Hub host | **Tab S9 FE**, Hub in Termux, kept on charge at home | Stays on when the laptop is off; £0 | Android may stop Termux: battery Unrestricted, Samsung "Never sleeping apps", start-on-boot script; Hub shows its uptime in `list_devices` |
 | Front door | **Tailscale Funnel via TailSocks** (F-Droid, no VPN slot needed) | Free with no domain; the official Android app cannot run Funnel | Third-party build terminates TLS, so it can see short-lived OAuth tokens. It **cannot** forge device signatures or answer approval cards. Pin the version and check the F-Droid signature |
 | Sign-in | GitHub OAuth, your login only | Low effort, nothing stored | Depends on your GitHub account's 2FA |
-| Code | New **public** repo `efunnuga-bamidele/aevora-hub` | Your choice | gitleaks secret scan in CI; tailnet name, Hub URL and GitHub login live only in local config |
+| Code | New **public** repo `efunnuga-bamidele/novrin-hub` | Your choice | gitleaks secret scan in CI; tailnet name, Hub URL and GitHub login live only in local config |
 | Laptop | Laptop adapter dials out to the Hub like the phone | Symmetric; the Hub never connects into any device | Laptop tools simply show "offline" while it sleeps |
 | Phone | Agent only, not a host | Moves networks; HyperOS stops background apps; battery | — |
 
@@ -287,8 +287,8 @@ signed in on the device used for "Ask me"; Google Chrome with Claude in Chrome o
    app ignores it, paste into the box through accessibility). Card: "Prompt ready, press Send".
    The agent never presses Send in this mode.
 3. When the reply is ready, Dele taps ChatGPT's own **Copy** button, then **Bring back** on the
-   Aevora card or notification.
-4. Bring back opens a small Aevora window (Android only lets the app in front read the clipboard),
+   Novrin card or notification.
+4. Bring back opens a small Novrin window (Android only lets the app in front read the clipboard),
    shows the first lines for a glance, and on **Send to Claude** passes the text to the Hub.
    Claude collects it with `chatgpt_reply(handoff_id)`, which waits up to 10 minutes.
 5. Clipboard text is read once, only at that tap; lines that look secret are hidden by the Hub.
@@ -339,7 +339,7 @@ The connector's instructions tell Claude to send nothing in Full control without
 control works only while the laptop is on with Chrome open.
 
 To check on setup day: Claude in Chrome needs Google Chrome itself, not Chromium or other
-Chromium-based browsers. On Aevora that means Chrome installed so its native messaging works
+Chromium-based browsers. On Novrin that means Chrome installed so its native messaging works
 (an RPM in the image rather than a Flatpak).
 
 ### Built

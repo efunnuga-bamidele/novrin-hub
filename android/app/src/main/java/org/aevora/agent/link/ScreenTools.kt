@@ -396,7 +396,7 @@ class ScreenTools(
         const val ACCESSIBILITY_OFF = "accessibility is off"
         const val FOREGROUND_UNKNOWN = "the app in front is unknown"
         const val SENSITIVE_FOREGROUND = "a banking, wallet, password or authenticator app is in front"
-        const val OWN_SCREEN = "the Aevora Agent app is in front"
+        const val OWN_SCREEN = "the Novrin Agent app is in front"
         const val FOREGROUND_CHANGED = "the app in front changed"
         const val SCREEN_CHANGED = "the target changed on the screen"
         const val SENSITIVE_APP = "will not open a banking, wallet, password or authenticator app"
@@ -404,8 +404,8 @@ class ScreenTools(
         const val NOT_EDITABLE = "not an editable field"
         const val NO_NODE = "no such node on the screen"
         const val ACTION_FAILED = "the action did not go through"
-        const val OWN_WINDOW = "an Aevora Agent window is on the screen"
-        const val OWN_WINDOW_AT = "that point is on an Aevora Agent window"
+        const val OWN_WINDOW = "an Novrin Agent window is on the screen"
+        const val OWN_WINDOW_AT = "that point is on an Novrin Agent window"
 
         /** A refusal about the app in front, with what the device saw ([Front.seen]); never for a sensitive app. */
         fun seen(reason: String, seen: String) = "$reason (seen: $seen)"

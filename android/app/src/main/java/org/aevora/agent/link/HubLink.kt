@@ -48,7 +48,7 @@ class ExecutorScheduler(
  * Heartbeat on connect and every [HEARTBEAT_MS]; each ActionRequest checked (Hub signature, this
  * device, ReplayGuard, Guardian) and answered with a device-signed ActionResult. Runs
  * `device_status`, `list_notifications`, the accessibility tools ([ScreenTools], whose app in
- * front is Guardian's foregroundApp) and the Aevora Share folder tools ([FilesTool]); `screenshot`
+ * front is Guardian's foregroundApp) and the Novrin Share folder tools ([FilesTool]); `screenshot`
  * (nothing in it can be hidden), `delete_file` and `put_file` with overwrite=true always get a card,
  * whatever the preset. Right before any tool
  * runs, the app in front is checked again (a sensitive app or the agent itself refuses it). Guardian's `ask_first` goes to an on-device card

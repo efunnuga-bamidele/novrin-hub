@@ -25,7 +25,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The Aevora Share folder tools through [HubLink], Guardian and the approval cards. */
+/** The Novrin Share folder tools through [HubLink], Guardian and the approval cards. */
 class FilesFlowTest {
     private val hubKey = BcSigner.generate()
     private val deviceKey = BcSigner.generate()
@@ -75,7 +75,7 @@ class FilesFlowTest {
         send("delete_file", "path" to s("notes.txt"))
         results().forEach {
             assertEquals(ResultStatus.ERROR, it.status)
-            assertEquals("choose the Aevora Share folder first", it.reason())
+            assertEquals("choose the Novrin Share folder first", it.reason())
         }
         assertEquals(4, results().size)
         assertNull(approvals.current())
@@ -123,7 +123,7 @@ class FilesFlowTest {
         assertNull(approvals.current())
         val id = send("put_file", "path" to s("notes.txt"), "base64" to b64("new".toByteArray()), "overwrite" to JsonPrimitive(true))
         val card = approvals.current()!!
-        assertEquals("Put a file in the Aevora Share folder", card.action)
+        assertEquals("Put a file in the Novrin Share folder", card.action)
         assertTrue(card.detail!!, card.detail!!.contains("Overwrite: yes, replaces the existing file notes.txt"))
         assertEquals("true", card.args.single { it.name == "overwrite" }.shown)
         assertTrue(approvals.approve(id))

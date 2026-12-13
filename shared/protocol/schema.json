@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aevora.local/hub/protocol/v1/schema.json",
-  "title": "Aevora Hub device protocol v1",
+  "title": "Novrin Hub device protocol v1",
   "description": "Messages between the Hub and devices. Signed messages carry one signature field (hub_sig, device_sig or sig) over the canonical form of every other field; see README.md. Over the socket every message travels in an Envelope.",
   "$defs": {
     "b64key": {

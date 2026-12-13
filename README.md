@@ -1,6 +1,6 @@
-# Aevora Hub
+# Novrin Hub
 
-One Claude connector that can act on Dele's devices: the Aevora laptop, a POCO X7 phone and a
+One Claude connector that can act on Dele's devices: the Novrin laptop, a POCO X7 phone and a
 Galaxy Tab S9 FE tablet. Every risky action is approved on the device that performs it.
 
 - Design and decisions: [`docs/DESIGN.md`](docs/DESIGN.md)
@@ -13,7 +13,7 @@ Galaxy Tab S9 FE tablet. Every risky action is approved on the device that perfo
 |---|---|
 | `shared/` | Protocol schema and the Guardian taxonomy shared by Hub and Android Agent |
 | `android/` | Android Agent (Kotlin, one APK for phone and tablet) |
-| `hub/` | Aevora Hub (Python, FastMCP), runs in Termux on the tablet |
+| `hub/` | Novrin Hub (Python, FastMCP), runs in Termux on the tablet |
 | `tools/fakehub/` | A small fake Hub for testing the Android Agent before the real Hub exists |
 
 ## Ground rules

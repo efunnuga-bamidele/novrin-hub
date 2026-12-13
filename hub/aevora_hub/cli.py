@@ -156,7 +156,7 @@ def cmd_pair(cfg, name, kind=None, local=False, replace=False, out=None):
         pass
     print(f"Pairing code for the {name}, works once within {PAIRING_SECONDS // 60} minutes"
           + (" (replaces the device paired under that name when it completes)" if replace else "")
-          + ". Scan the QR in the Aevora Agent, or paste this line:", file=out)
+          + ". Scan the QR in the Novrin Agent, or paste this line:", file=out)
     print(text, file=out, flush=True)
 
 
@@ -212,7 +212,7 @@ async def serve(cfg, no_auth):
     loop = asyncio.get_running_loop()
     for sig in (signal.SIGINT, signal.SIGTERM):
         loop.add_signal_handler(sig, lambda: [setattr(s, "should_exit", True) for s in servers])
-    print(f"Aevora Hub: MCP 127.0.0.1:{cfg.mcp_port}/mcp, devices 127.0.0.1:{hub.link.port}, "
+    print(f"Novrin Hub: MCP 127.0.0.1:{cfg.mcp_port}/mcp, devices 127.0.0.1:{hub.link.port}, "
           f"admin 127.0.0.1:{cfg.admin_port}; state in {cfg.state_dir}", flush=True)
     try:
         await asyncio.gather(*(s.serve() for s in servers))
@@ -223,7 +223,7 @@ async def serve(cfg, no_auth):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="aevora-hub", description="Aevora Hub")
+    parser = argparse.ArgumentParser(prog="aevora-hub", description="Novrin Hub")
     sub = parser.add_subparsers(dest="cmd", required=True)
     run = sub.add_parser("serve", help="run the Hub")
     run.add_argument("--no-auth", action="store_true",
@@ -246,7 +246,7 @@ def main(argv=None):
     pair.add_argument("--kind", choices=["phone", "tablet", "laptop"],
                       help="only a device of this kind may use the code")
     pair.add_argument("--local", action="store_true",
-                      help="for the Aevora Agent on this Hub host: ws://127.0.0.1, not the "
+                      help="for the Novrin Agent on this Hub host: ws://127.0.0.1, not the "
                            "tailnet address")
     pair.add_argument("--replace", action="store_true",
                       help="the name is already paired: replace that device once this one pairs")
@@ -280,10 +280,10 @@ def main(argv=None):
         audit.log("kill", status=args.cmd)
         if args.cmd == "off" and void_grant(cfg.state_dir):
             audit.log("handoff_grant", status="ended", reason="hub_off")
-        print(f"Aevora Hub is switched {args.cmd}")
+        print(f"Novrin Hub is switched {args.cmd}")
     elif args.cmd == "status":
         reason = state.off_reason(cfg.state_dir)
-        print(f"Aevora Hub is switched {'off' if state.is_off(cfg.state_dir) else 'on'}"
+        print(f"Novrin Hub is switched {'off' if state.is_off(cfg.state_dir) else 'on'}"
               + (f" ({reason})" if reason else ""))
     elif args.cmd == "revoke":
         state.revoke_all(cfg.state_dir)

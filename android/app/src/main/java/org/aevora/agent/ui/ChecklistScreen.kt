@@ -169,7 +169,7 @@ fun ChecklistScreen(
 
     AevoraScreen(
         title = "Setup checklist",
-        subtitle = "Aevora Agent",
+        subtitle = "Novrin Agent",
         bottomBar = {
             message?.let { Text(it, color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodyMedium) }
             Button(onClick = onClose, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Close") }

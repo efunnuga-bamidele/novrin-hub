@@ -10,7 +10,7 @@ import org.aevora.agent.core.ActionRequest
 import org.aevora.agent.core.ResultStatus
 
 /**
- * Paths inside the Aevora Share folder: plain names joined by "/", relative to the folder. A
+ * Paths inside the Novrin Share folder: plain names joined by "/", relative to the folder. A
  * path is refused when it is absolute, has a backslash, a control character, an empty, "." or ".."
  * part, or has one once percent-decoded (up to [DECODE_ROUNDS] times, so `%2e%2e` and `%252e%252e`
  * count as ".."). Names are otherwise taken literally. One trailing "/" is allowed.
@@ -68,7 +68,7 @@ object SharePath {
 }
 
 /**
- * The Aevora Share folder tools: `list_files`, `get_file`, `put_file` and `delete_file`. Only the
+ * The Novrin Share folder tools: `list_files`, `get_file`, `put_file` and `delete_file`. Only the
  * folder the owner chose is reachable, through [SharePath]. Files are at most [MAX_BYTES], moved
  * as base64. `put_file` never replaces a file unless `overwrite` is true (and the card says so);
  * `delete_file` deletes files only, never folders.
@@ -89,7 +89,7 @@ class FilesTool(private val share: ShareFolder) {
                 "Size: ${size(p.bytes!!.size.toLong())}",
                 if (p.overwrite) "Overwrite: yes, replaces the existing file ${p.raw}" else null,
             ).joinToString("\n")
-            DELETE_FILE -> "Deletes ${p.raw} from the Aevora Share folder. This cannot be undone."
+            DELETE_FILE -> "Deletes ${p.raw} from the Novrin Share folder. This cannot be undone."
             else -> null
         }
     }
@@ -213,10 +213,10 @@ class FilesTool(private val share: ShareFolder) {
         const val MAX_BASE64_CHARS = (MAX_BYTES + 2) / 3 * 4
         const val MAX_ENTRIES = 500
 
-        const val NO_FOLDER = "choose the Aevora Share folder first"
-        const val BAD_PATH = "the path must stay inside the Aevora Share folder"
-        const val NO_FOLDER_AT = "no such folder in the Aevora Share folder"
-        const val NO_FILE = "no such file in the Aevora Share folder"
+        const val NO_FOLDER = "choose the Novrin Share folder first"
+        const val BAD_PATH = "the path must stay inside the Novrin Share folder"
+        const val NO_FOLDER_AT = "no such folder in the Novrin Share folder"
+        const val NO_FILE = "no such file in the Novrin Share folder"
         const val TOO_LARGE = "the file is larger than 5 MB"
         const val EXISTS = "a file with that name exists; pass overwrite=true to replace it"
         const val IS_FOLDER = "a folder with that name exists"

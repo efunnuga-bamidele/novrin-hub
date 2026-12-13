@@ -3,7 +3,7 @@ Hub kill switch and the Full control grant. It changes nothing and issues no pai
 pairing is `aevora-hub pair` in the Hub host's shell (pairing.py), because on Android any app can
 reach this loopback port.
 
-`/health` is for the Aevora Agent's setup checklist on the Hub host: counts and flags only (version,
+`/health` is for the Novrin Agent's setup checklist on the Hub host: counts and flags only (version,
 uptime, off, devices online and paired), never a device name, key or grant detail, because any app
 on the Hub host can read it.
 
@@ -23,10 +23,10 @@ from starlette.routing import Route
 
 from . import state
 
-PAGE = """<!doctype html><html><head><meta charset="utf-8"><title>Aevora Hub</title>
+PAGE = """<!doctype html><html><head><meta charset="utf-8"><title>Novrin Hub</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="font-family:sans-serif;max-width:40em;margin:1em auto">
-<h1>Aevora Hub</h1>{body}</body></html>"""
+<h1>Novrin Hub</h1>{body}</body></html>"""
 
 
 def _grant_line(status):

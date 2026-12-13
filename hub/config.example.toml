@@ -1,4 +1,4 @@
-# Aevora Hub config. Copy to ~/.config/aevora-hub/config.toml (or point AEVORA_HUB_CONFIG at it)
+# Novrin Hub config. Copy to ~/.config/aevora-hub/config.toml (or point AEVORA_HUB_CONFIG at it)
 # and fill in your own values. Your real file stays out of git.
 #
 # Every listener binds 127.0.0.1. Tailscale publishes them:

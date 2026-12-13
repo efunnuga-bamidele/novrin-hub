@@ -70,7 +70,7 @@ import org.aevora.agent.ui.gatherSetupFacts
 import org.aevora.agent.ui.theme.AevoraTheme
 
 /**
- * Pairing, the on/off switch, notification and accessibility access, the Aevora Share folder, the banking-apps
+ * Pairing, the on/off switch, notification and accessibility access, the Novrin Share folder, the banking-apps
  * picklist (shown after pairing until the owner has been through it once, and from the button below), and the
  * setup checklist (shown once after the first launch, and from its button).
  */
@@ -223,7 +223,7 @@ class MainActivity : ComponentActivity() {
         }
 
         val p = paired
-        AevoraScreen(title = "Aevora Agent", subtitle = Build.MODEL) {
+        AevoraScreen(title = "Novrin Agent", subtitle = Build.MODEL) {
             message?.let {
                 InfoCard(container = MaterialTheme.colorScheme.secondaryContainer) {
                     Text(it, color = MaterialTheme.colorScheme.onSecondaryContainer)
@@ -287,11 +287,11 @@ class MainActivity : ComponentActivity() {
                     val share = shareLabel
                     if (share == null) {
                         Text(
-                            "No Aevora Share folder yet, so the Hub cannot list, copy, put or delete files.",
+                            "No Novrin Share folder yet, so the Hub cannot list, copy, put or delete files.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     } else {
-                        LabelValue("Aevora Share folder", share)
+                        LabelValue("Novrin Share folder", share)
                         Text(
                             "The Hub reaches files in this folder only.",
                             style = MaterialTheme.typography.bodySmall,
@@ -299,7 +299,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     FilledTonalButton(onClick = { chooseShare.launch(null) }) {
-                        Text(if (share == null) "Choose Aevora Share folder" else "Change Aevora Share folder")
+                        Text(if (share == null) "Choose Novrin Share folder" else "Change Novrin Share folder")
                     }
                 }
             }

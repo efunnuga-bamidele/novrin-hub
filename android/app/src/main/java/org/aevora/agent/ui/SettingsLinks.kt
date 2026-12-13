@@ -45,7 +45,7 @@ object SettingsLinks {
     fun screenLock(context: Context) =
         open(context, Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD), Intent(Settings.ACTION_SECURITY_SETTINGS))
 
-    /** The battery optimisation list (no permission needed), where the owner picks Aevora Agent. */
+    /** The battery optimisation list (no permission needed), where the owner picks Novrin Agent. */
     fun batteryOptimisation(context: Context) =
         open(context, Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS), Intent(Settings.ACTION_SETTINGS))
 
